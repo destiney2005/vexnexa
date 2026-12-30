@@ -62,7 +62,7 @@ function fixtureFetch(overrides = {}) {
       const path = new URL(url).pathname;
       calls.push({ path, ...options });
       if (overrides[path]) return overrides[path]();
-      if (path === '/') return new Response('', { status: 307, headers: { location: '/nl' } });
+      if (path === '/') return new Response('<html lang="en"><title>VexNexa</title></html>');
       if (['/pricing', '/auth/login', '/dashboard'].includes(path))
         return new Response('', { status: 308, headers: { location: '/nl/support' } });
       if (path === '/api/contact') return Response.json({ error: 'invalid_input' }, { status: 400 });

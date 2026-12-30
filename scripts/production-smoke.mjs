@@ -86,7 +86,7 @@ export async function runSmoke({ baseUrl, fetchImpl = fetch, log = console.log, 
     }
   };
 
-  await check('/ -> /nl', async () => assertRedirect(await request('/'), base, '/nl', false));
+  await check('/', async () => assertPage(await request('/'), 'VexNexa'));
   for (const locale of STUDIO_LOCALES) {
     await check(`/${locale}`, async () => {
       const response = await request(`/${locale}`);
