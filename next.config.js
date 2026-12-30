@@ -4,6 +4,10 @@ const nextConfig = {
   // Plain-text Resend delivery does not need its optional React-email renderer.
   serverExternalPackages: ['resend'],
   images: { formats: ['image/avif', 'image/webp'] },
+  // The static VexNexa site in public/site is the home page; the URL stays `/`.
+  async rewrites() {
+    return { beforeFiles: [{ source: '/', destination: '/site/index.html' }] };
+  },
   async headers() {
     return [{ source: '/:path*', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
